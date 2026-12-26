@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Li Lyu — Ph.D. Candidate in Economics | University of Macau</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond, Source Serif 4 & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Configuration for Old Money Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        linen: '#F9F7F2',
+                        navy: '#1B2A4A',
+                        forest: '#2C4234',
+                        sand: '#DCD5C9',
+                        charcoal: '#2B2B2B',
+                        muted: '#5E5B54'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        body: ['"Source Serif 4"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Editorial Refinements */
+        body {
+            background-color: #F9F7F2;
+            color: #2B2B2B;
+            font-family: 'Source Serif 4', Georgia, serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Subtle Hairline Link Underline Animation */
+        .editorial-link {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .editorial-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #2C4234;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .editorial-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Abstract Accordion Transition */
+        .abstract-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s ease-out, opacity 0.3s ease-out;
+            opacity: 0;
+        }
+        .abstract-drawer.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .abstract-content {
+            overflow: hidden;
+        }
+
+        /* Subtle Fade-in on Scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print styling for CV modal if printed */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #cv-printable, #cv-printable * {
+                visibility: visible;
+            }
+            #cv-printable {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-navy selection:text-linen">
+
+    <!-- 1. STICKY HEADER / NAVIGATION -->
+    <header class="sticky top-0 z-40 w-full bg-linen/95 backdrop-blur-sm border-b border-sand">
+        <div class="max-w-4xl mx-auto px-6 sm:px-8 h-16 sm:h-20 flex items-center justify-end md:justify-center">
+            <!-- Desktop Navigation (Clean links only) -->
+            <nav class="hidden md:flex items-center space-x-10 font-sans text-xs uppercase tracking-[0.14em] text-navy">
+                <a href="#about" class="editorial-link hover:text-forest transition-colors">About</a>
+                <a href="#research" class="editorial-link hover:text-forest transition-colors">Research</a>
+                <a href="#teaching" class="editorial-link hover:text-forest transition-colors">Teaching &amp; Experience</a>
+                <a href="#contact" class="editorial-link hover:text-forest transition-colors">Contact</a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 text-navy hover:text-forest focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation (No CV link) -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-sand bg-linen px-6 py-5 space-y-4 font-sans text-xs uppercase tracking-[0.14em] text-navy">
+            <a href="#about" class="block py-1 hover:text-forest" onclick="closeMobileMenu()">About</a>
+            <a href="#research" class="block py-1 hover:text-forest" onclick="closeMobileMenu()">Research</a>
+            <a href="#teaching" class="block py-1 hover:text-forest" onclick="closeMobileMenu()">Teaching &amp; Experience</a>
+            <a href="#contact" class="block py-1 hover:text-forest" onclick="closeMobileMenu()">Contact</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-4xl mx-auto px-6 sm:px-8">
+
+        <!-- 2. HERO / ABOUT SECTION -->
+        <section id="about" class="pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-sand">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+
+               <!-- Left Column: Portrait Photo -->
+<div class="md:col-span-5 flex flex-col items-center md:items-start">
+    <div class="w-64 h-80 sm:w-72 sm:h-96 p-2 bg-linen border border-sand rounded-sm shadow-[0_8px_30px_rgb(27,42,74,0.04)]">
+        <div class="w-full h-full bg-[#EFECE5] border border-sand/50 overflow-hidden">
+            <img
+                src="portrait.jpg"
+                alt="Portrait"
+                class="w-full h-full object-cover object-top grayscale-[20%] contrast-[1.03]"
+            />
+        </div>
+    </div>
+</div>
+
+                <!-- Right Column: Bio -->
+                <!-- EDIT: Update your name, bio, and research fields below -->
+                <div class="md:col-span-7 flex flex-col justify-center">
+                    <p class="font-sans text-[11px] uppercase tracking-[0.18em] text-forest mb-2">
+                        Ph.D. Candidate in Economics
+                    </p>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-navy tracking-tight leading-tight">
+                        Li Lyu
+                    </h1>
+
+                    <div class="mt-5 text-[16px] leading-relaxed text-charcoal space-y-4 font-light">
+                        <p>
+                            I am a Ph.D. candidate in the Department of Economics at the <span class="font-medium text-navy">University of Macau</span> (expected June 2027).
+                        </p>
+                        <p>
+                            My research lies at the intersection of <strong class="font-medium text-navy">macroeconomics</strong> and <strong class="font-medium text-navy">endogenous growth</strong>, with a particular focus on innovation, intellectual property rights(IPRs) protection, and international technology transfer.
+                        </p>
+                    </div>
+
+                    <!-- Research Fields Only (Affiliation removed) -->
+                    <div class="mt-7 pt-5 border-t border-sand/70">
+                        <h2 class="font-sans text-[10px] uppercase tracking-[0.18em] text-muted mb-1.5">Research Fields</h2>
+                        <p class="text-[15px] text-navy">Macroeconomics, Endogenous Growth, Innovation, IPRs Policy</p>
+                    </div>
+
+                    <!-- Action Button (Curriculum Vitae only) -->
+                    <div class="mt-7">
+                        <button
+                            onclick="openCVModal()"
+                            class="px-6 py-2.5 bg-navy text-linen font-sans text-xs uppercase tracking-[0.14em] hover:bg-forest transition-colors rounded-sm"
+                        >
+                            Curriculum Vitae
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RESEARCH SECTION -->
+        <section id="research" class="py-16 sm:py-20 border-b border-sand fade-in-section">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between mb-10">
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight">Research</h2>
+                <span class="font-sans text-[11px] uppercase tracking-[0.14em] text-muted mt-1 sm:mt-0">
+                    Click abstracts to expand
+                </span>
+            </div>
+
+            <!-- Subsection: Working Papers -->
+            <div class="mb-12">
+                <h3 class="font-sans text-xs font-medium uppercase tracking-[0.16em] text-forest border-b border-sand pb-2 mb-6">
+                    Working Papers
+                </h3>
+
+                <div class="divide-y divide-sand/70">
+                    <!-- Paper 1 -->
+                    <article class="py-6 first:pt-2">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="font-sans text-[11px] text-muted tracking-wide">Working Paper · 2026</span>
+                        </div>
+
+                        <h4 class="font-serif text-xl sm:text-[22px] font-semibold text-navy leading-snug">
+                            Patent protection, fiscal policy and North-South licensing
+                        </h4>
+
+                        <p class="text-sm text-muted italic mt-1">
+                            Under Review · Draft available upon request
+                        </p>
+
+                        <!-- Action Links -->
+                        <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-xs tracking-[0.06em]">
+                            <button onclick="toggleAbstract('abs-1', this)" class="text-forest hover:text-navy font-medium transition-colors flex items-center gap-1 cursor-pointer">
+                                <span class="toggle-icon">+</span> Abstract
+                            </button>
+                        </div>
+
+                        <!-- Expandable Abstract Drawer -->
+                        <div id="abs-1" class="abstract-drawer">
+                            <div class="abstract-content">
+                                <div class="mt-4 p-4 sm:p-5 bg-[#F2EFE7] border-l-2 border-navy text-[14.5px] leading-relaxed text-charcoal">
+                                    <strong class="font-sans text-[10px] uppercase tracking-[0.14em] text-navy block mb-1.5">Abstract</strong>
+                                    This study reexamines the impacts of patent and fiscal policies on growth and welfare in a developing country. By  developing a North-South quality-ladder model with technology transfer via licensing to analyse the effects of patent breadth and a subsidy rate for license negotiations, this study finds that stronger patent protection and a higher subsidy rate on license negotiation in the South can encourage innovation and technology transfer in both the long and short run. Simulations of the model's transitional dynamics, allowing for a comparison of policy effects over time, reveal an initial increase, followed by a continuous increase in the innovation rate, when patent breadth or the license negotiation subsidy rate increases. These policies can both significantly increase licensing rates, although this increase is followed by a gradual decline to a level still exceeding the initial rate. The numerical analysis also shows the welfare gains, equivalent to substantial increases in consumption, in the developing country brought by the increasing patent breadth and license negotiation subsidy rate.
+
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+         <!-- Subsection: Work in Progress -->
+            <div>
+                <h3 class="font-sans text-xs font-medium uppercase tracking-[0.16em] text-forest border-b border-sand pb-2 mb-6">
+                    Work in Progress
+                </h3>
+
+                <div class="divide-y divide-sand/70">
+                    <!-- Paper 1 -->
+                    <article class="py-6 first:pt-2">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="font-sans text-[11px] text-muted tracking-wide">Drafting · 2026 · With Yibai Yang</span>
+                        </div>
+
+                        <h4 class="font-serif text-xl sm:text-[22px] font-semibold text-navy leading-snug">
+                            Patent fencing, rent protection activities and blocking innovation
+                        </h4>
+ <p class="text-sm text-muted italic mt-1">
+                          Draft available upon request
+
+                        <!-- Action Links -->
+                        <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-xs tracking-[0.06em]">
+                            <button onclick="toggleAbstract('abs-2', this)" class="text-forest hover:text-navy font-medium transition-colors flex items-center gap-1 cursor-pointer">
+                                <span class="toggle-icon">+</span> Abstract
+                            </button>
+                  
+                        </div>
+
+                        <!-- Expandable Abstract Drawer -->
+                        <div id="abs-2" class="abstract-drawer">
+                            <div class="abstract-content">
+                                <div class="mt-4 p-4 sm:p-5 bg-[#F2EFE7] border-l-2 border-forest text-[14.5px] leading-relaxed text-charcoal">
+                                    <strong class="font-sans text-[10px] uppercase tracking-[0.14em] text-forest block mb-1.5">Preliminary Abstract</strong>
+                                    This study develops a standard Schumpeterian quality ladder model by jointly considering two distinct forms of incumbent firms' micro-level strategies to protect their monopoly rents: rent protection activities (RPAs) to create entry barriers and do patenting to create licensing fees through its forward protection, to examine the effects of fiscal policy and Intellectual Property Rights (IPRs) protection policies. Specifically, the leader chooses an appropriation strategy between keeping secrecy and doing patenting to prevent imitation, where patent has two dimensions of protection, that is, backward protection which can prevent imitation and forward protection that blocks the new entrants through a profit-division rule between the subsequent innovator and the incumbent. This paper captures the patent fencing by considering an endogenized profit-division rule which is determined by leaders' appropriation strategies. We find that higher R&amp;D subsidy rate and stronger protection of trade secrets stimulate economic growth. Furthermore, we show that the ambiguous effects of stronger patent's forward protection and backward protection mainly depend on the positive cost-saving effects through less RPAs expenditure, and the growth-retarding effects through patent fencing.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Paper 2 (no Abstract) -->
+                    <article class="py-6 last:pb-2">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span class="font-sans text-[11px] text-muted tracking-wide">Work in progress · 2026 · With Yibai Yang</span>
+                        </div>
+
+                        <h4 class="font-serif text-xl sm:text-[22px] font-semibold text-navy leading-snug">
+                            Innovation size versus technology gap: a North–South perspective
+                        </h4>
+                    </article>
+                </div>
+            </div>
+
+        <!-- 4. TEACHING & EXPERIENCE SECTION -->
+        <section id="teaching" class="py-16 sm:py-20 border-b border-sand fade-in-section">
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight mb-10">
+                Teaching &amp; Experience
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+                <!-- Left Column: Teaching -->
+                <div>
+                    <h3 class="font-sans text-xs font-medium uppercase tracking-[0.16em] text-forest border-b border-sand pb-2 mb-6">
+                        Teaching
+                    </h3>
+
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between items-baseline gap-4">
+                                <h4 class="font-serif text-lg font-semibold text-navy">Teaching Assistant, ECON1002 &amp; ECON1003</h4>
+                                <span class="font-sans text-[11px] text-muted shrink-0">2023 – 2026</span>
+                            </div>
+                            <p class="text-sm text-muted mt-1">University of Macau · Undergraduate Economics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Selected Experience -->
+                <div>
+                    <h3 class="font-sans text-xs font-medium uppercase tracking-[0.16em] text-forest border-b border-sand pb-2 mb-6">
+                        Selected Experience
+                    </h3>
+
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between items-baseline gap-4">
+                                <h4 class="font-serif text-lg font-semibold text-navy">Policy Researcher</h4>
+                                <span class="font-sans text-[11px] text-muted shrink-0">2022 – 2023</span>
+                            </div>
+                            <p class="text-sm text-muted mt-1">Zhuhai Science &amp; Technology Incubator Association, Zhuhai</p>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-baseline gap-4">
+                                <h4 class="font-serif text-lg font-semibold text-navy">Senior Consultant</h4>
+                                <span class="font-sans text-[11px] text-muted shrink-0">2021 – 2022</span>
+                            </div>
+                            <p class="text-sm text-muted mt-1">Guangdong Yuefu Thinktank, Guangzhou</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="py-16 sm:py-20 fade-in-section">
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-tight mb-5">Contact</h2>
+            <p class="text-[15.5px] text-charcoal mb-6 max-w-xl font-light leading-relaxed">
+                Feel free to reach out regarding research collaborations, working papers, or academic inquiries.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+                <!-- EDIT: Replace with your real email address -->
+                <a
+                    href="mailto:your.email@um.edu.mo"
+                    class="editorial-link font-body text-lg text-navy hover:text-forest transition-colors"
+                >
+                    alilyu@hotmail.com
+                </a>
+                <button
+                    onclick="copyEmail()"
+                    class="px-2.5 py-1 border border-sand font-sans text-[10px] uppercase tracking-[0.14em] text-muted hover:border-navy hover:text-navy transition-colors rounded-sm"
+                >
+                    Copy
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-sand py-8">
+        <div class="max-w-4xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 font-sans text-[11px] text-muted tracking-wide">
+            <span>© 2026 Li Lyu. All rights reserved.</span>
+            <span>Last updated: December 2026</span>
+        </div>
+    </footer>
+
+    <!-- CV PREVIEW MODAL -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/40 backdrop-blur-[2px] p-4 sm:p-6">
+        <div class="bg-linen border border-sand w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl rounded-sm overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-sand flex items-center justify-between bg-[#F3F0E8]">
+                <span class="font-sans text-xs uppercase tracking-[0.14em] text-navy font-medium">Preview</span>
+                <div class="flex items-center gap-4">
+                    <!-- EDIT: Put CV.pdf in the same folder as index.html -->
+                    <a
+                        href="CV.pdf"
+                        target="_blank"
+                        rel="noopener"
+                        class="font-sans text-[11px] uppercase tracking-[0.12em] text-forest hover:text-navy font-medium transition-colors"
+                    >
+                        Download PDF
+                    </a>
+                    <button onclick="closeCVModal()" aria-label="Close Modal" class="text-muted hover:text-navy transition-colors p-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Printable Summary) -->
+            <div id="cv-printable" class="p-6 sm:p-8 overflow-y-auto space-y-6 text-charcoal font-body text-sm leading-relaxed">
+                <div class="border-b border-sand/70 pb-4">
+                    <h3 class="font-serif text-2xl font-semibold text-navy">Li Lyu</h3>
+                    <p class="text-muted">Ph.D. Candidate in Economics, University of Macau</p>
+                    <p class="text-muted text-xs mt-1">alilyu@hotmail.com · Taipa, Macau</p>
+                </div>
+
+              <div>
+                    <h4 class="font-sans text-[11px] uppercase tracking-[0.14em] text-forest font-medium mb-2">Education</h4>
+                    <div class="flex justify-between">
+                        <span class="font-medium text-navy">University of Macau</span>
+                        <span class="text-muted text-xs">2023 - Expected June 2027</span>
+                    </div>
+                    <p class="text-muted">Ph.D. in Economics · Advisor: Prof. Yibai Yang</p>
+
+                    <div class="flex justify-between mt-3">
+                        <span class="font-medium text-navy">University of Macau</span>
+                        <span class="text-muted text-xs">2019 - 2021</span>
+                    </div>
+                    <p class="text-muted">M.S. in Economics</p>
+
+                    <div class="flex justify-between mt-3">
+                        <span class="font-medium text-navy">Beijing Normal University, Zhuhai</span>
+                        <span class="text-muted text-xs">2015 - 2019</span>
+                    </div>
+                    <p class="text-muted">B.A. in Finance</p>
+                </div>
+
+                <div>
+                    <h4 class="font-sans text-[11px] uppercase tracking-[0.14em] text-forest font-medium mb-2">Fields of Specialization</h4>
+                    <p>Macroeconomics, Endogenous Growth, Innovation, IPRs Protection, Technology Transfer.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-sans text-[11px] uppercase tracking-[0.14em] text-forest font-medium mb-2">References</h4>
+                    <p class="text-muted italic">Available upon request.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-navy text-linen font-sans text-xs tracking-wide px-4 py-2.5 rounded-sm shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        Notification
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // 1. Expandable / Collapsible Abstract Toggle
+        function toggleAbstract(id, btn) {
+            const drawer = document.getElementById(id);
+            const icon = btn.querySelector('.toggle-icon');
+            const isOpen = drawer.classList.contains('open');
+
+            if (isOpen) {
+                drawer.classList.remove('open');
+                icon.textContent = '+';
+            } else {
+                drawer.classList.add('open');
+                icon.textContent = '−';
+            }
+        }
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 3. CV Modal Controls
+        const cvModal = document.getElementById('cv-modal');
+
+        function openCVModal() {
+            cvModal.classList.remove('hidden');
+            cvModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCVModal() {
+            cvModal.classList.add('hidden');
+            cvModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop
+        cvModal.addEventListener('click', (e) => {
+            if (e.target === cvModal) {
+                closeCVModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !cvModal.classList.contains('hidden')) {
+                closeCVModal();
+            }
+        });
+
+        // 4. Copy Email Helper (Using execCommand for broad iframe compatibility)
+        function copyEmail() {
+            const email = 'alilyu@hotmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email copied to clipboard');
+            } catch (err) {
+                showToast('Could not copy email');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 5. Minimal Toast Notification
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        // 6. Subtle Scroll Fade-In Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
